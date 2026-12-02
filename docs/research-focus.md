@@ -1,6 +1,6 @@
 # Language compression, function, and affect
 
-Luke Steuber · Project direction and implementation status · 2026-09-04
+Project direction and implementation status · 2026-09-04
 
 The primary practical goal is to let Codex, Claude, and capable local models
 communicate with fewer total tokens and less time while preserving the work a

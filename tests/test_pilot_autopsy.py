@@ -112,7 +112,7 @@ def test_read_only_reproducible_autopsy_and_markdown(tmp_path):
     assert "near-zero conditional entropy alone" in markdown
     rendered = MarkdownIt("commonmark", {"html": False}).enable("table").render(markdown)
     assert "<table>" in rendered
-    assert "Luke Steuber" in rendered
+    assert "Documentation CC BY 4.0" in rendered
     json.dumps(first, allow_nan=False)
 
 

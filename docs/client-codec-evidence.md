@@ -1,6 +1,6 @@
 # Actual Codex–Claude compression results
 
-Luke Steuber · 2026-09-04 · Measured exploratory evidence
+2026-09-04 · Measured exploratory evidence
 
 Full English passed all four strict handoffs. Terse English and its exact DCD1
 encoding each passed one. In every matched group, terse and compact delivery
@@ -79,7 +79,7 @@ external policy's target restriction.
 The SFL connection is concrete but limited: literal preservation did not preserve
 textual reference identity and the roles that distinguish meanings. Compression
 needs to preserve which entity an identifier names and which condition a label
-scopes over—not just keep the characters somewhere in the message. That is an
+scopes over, rather than only keeping the characters somewhere in the message. That is an
 operational motivation for role-aware compression, not proof of an SFL grammar
 or a learned language.
 

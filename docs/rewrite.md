@@ -1,6 +1,6 @@
 # Rewrite-0: original learned practical compression
 
-Luke Steuber · 2026-09-05 UTC · Offline instruments implemented; training not started
+2026-09-05 UTC · Offline instruments implemented; training not started
 
 Rewrite-0 is the proposed bridge to useful language compression: an original
 model that receives source English and legitimate shared context and produces a

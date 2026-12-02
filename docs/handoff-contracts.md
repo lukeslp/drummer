@@ -1,6 +1,6 @@
 # Role-scoped handoffs
 
-Luke Steuber · `role-scoped-steps-v3` · Original documentation CC BY 4.0
+`role-scoped-steps-v3` · Original documentation CC BY 4.0
 
 This prospective benchmark contract addresses the identifier and condition-scope
 ambiguities found in the [paired-client results](client-codec-evidence.md). It is

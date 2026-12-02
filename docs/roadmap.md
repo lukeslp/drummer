@@ -1,6 +1,6 @@
 # Goal, tracks, and next evidence
 
-Luke Steuber · 2026-09-04 · Partial implementation
+2026-09-04 · Partial implementation
 
 The goal is a useful learned communication system: agents say less while
 preserving what their partners need to understand and do. Building an original
@@ -52,10 +52,10 @@ architectures and pretrained adaptation remain later comparisons, not defaults.
   [role-scoped contract](handoff-contracts.md) now checks identifier and condition
   bindings offline; it has not supplied new model-comprehension evidence.
 - **Measured:** the complete coding-workflow state machine passes offline tests,
-  and the production Pi executor passes preflight plus all 24 authored-correct
+  and the remote Linux executor passes preflight plus all 24 authored-correct
   behavioral cases; both defective controls fail. These are not agent-generated
-  fixes. Beast's native execution gate still fails on memory enforcement. The
-  complete eight-workflow client comparison is implemented with shared budgets
+  fixes. The coordinator's native execution gate still fails on memory enforcement.
+  The complete eight-workflow client comparison is implemented with shared budgets
   and immutable result records. Its first collection was stopped after discovering
   missing model-visible patch hashes; that attempt is not a valid compression
   comparison. The corrected collection at `fbf9bfa` completed two actual workflows:

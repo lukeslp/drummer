@@ -1,6 +1,6 @@
-"""Beast-owned grading through a pinned, ephemeral Linux SSH worker.
+"""Coordinator-owned grading through a pinned, ephemeral Linux SSH worker.
 
-This is one explicit existing host, not a general remote-execution service.
+The operator must explicitly configure a trusted host before using SSH.
 Only synthetic candidate source and operation inputs leave the coordinator.
 Expected answers, scoring, model prompts and credentials never enter the worker.
 SSH authenticates the host; same-account runtime integrity remains a trust
@@ -13,6 +13,7 @@ from dataclasses import dataclass
 import math
 import os
 from pathlib import Path
+import re
 import shlex
 import time
 
@@ -24,7 +25,7 @@ from drummer.workflow_patches import read_snapshot
 
 VERSION = "workflow-pi-executor-1"
 SSH = "/usr/bin/ssh"
-HOST = "coolhand@192.168.0.100"
+HOST = os.environ.get("DRUMMER_WORKFLOW_SSH_HOST")
 LIMITATIONS = (
     "Synthetic dependency-free APIs only; no production code or host mounts.",
     "The remote Python 3.13.5 runtime differs from the coordinator Python 3.12 runtime.",
@@ -77,6 +78,9 @@ def _timeout(value, ceiling):
 
 
 def _transport(source, raw, timeout):
+    if not isinstance(HOST, str) or not re.fullmatch(
+            r"[A-Za-z0-9_][A-Za-z0-9_.-]*@[A-Za-z0-9][A-Za-z0-9.-]*", HOST):
+        raise ValueError("set DRUMMER_WORKFLOW_SSH_HOST to an explicit user@host")
     # Do not inherit proxy commands, forwards, startup config or remote agent
     # access. Existing known-host verification remains mandatory. The optional
     # socket is used by local SSH authentication only, never forwarded/serialized.
@@ -112,7 +116,7 @@ def _process_valid(process, request):
 
 
 class RemoteLinuxExecutor:
-    """No backend injection, arbitrary host or conformance bypass in this API."""
+    """Configured SSH host; no backend injection or conformance bypass."""
 
     def __init__(self):
         self._worker_path = Path(worker.__file__).resolve()

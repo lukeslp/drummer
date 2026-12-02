@@ -14,13 +14,12 @@ import urllib.request
 
 import numpy as np
 
-from drummer.adapters import AdapterExecutionDisabled, LocalOpenAIAdapter
+from drummer.adapters import AdapterExecutionDisabled, LocalOpenAIAdapter, _local_base_url
 from drummer.provenance import runtime, sha256
 from drummer.training import _atomic_json, _source_provenance
 
 
 MODELS = ("qwen2.5:0.5b", "qwen2.5:1.5b", "qwen3:8b")
-ENDPOINTS = ("http://127.0.0.1:11434/v1", "http://192.168.0.100:11434/v1")
 
 
 def fingerprint(value):
@@ -42,10 +41,12 @@ class DecoderStudyConfig:
     schema_guided: bool = True
     repair_limit: int = 0
     order_seed: int = 20260904
+    trusted_hosts: tuple[str, ...] = ()
 
     def __post_init__(self):
-        if self.model not in MODELS or self.endpoint not in ENDPOINTS:
-            raise ValueError("use an installed ladder model and a known local endpoint")
+        if self.model not in MODELS:
+            raise ValueError("use an installed ladder model")
+        _local_base_url(self.endpoint, self.trusted_hosts)
         for name, maximum in (("case_limit", 12), ("max_calls", 384), ("max_tokens", 2048)):
             value = getattr(self, name)
             if type(value) is not int or not 1 <= value <= maximum:
@@ -106,7 +107,7 @@ def run_decoder_study(output, config, *, allow_live=False, adapter=None, snapsho
     if output.exists():
         raise ValueError("output exists; never overwrite or silently resume")
     adapter = adapter or LocalOpenAIAdapter(
-        base_url=config.endpoint, model=config.model, trusted_hosts=("192.168.0.100",),
+        base_url=config.endpoint, model=config.model, trusted_hosts=config.trusted_hosts,
         allow_live=True, max_retries=0, max_tokens=config.max_tokens, temperature=0,
         response_schema=RESPONSE_SCHEMA if config.schema_guided else None,
         reasoning_effort="none" if config.model == "qwen3:8b" else None,

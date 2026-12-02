@@ -1,6 +1,6 @@
 # Phrase-induction results
 
-Luke Steuber · 2026-09-04 · Measured negative compression result
+2026-09-04 · Measured negative compression result
 
 The frozen selection procedure chose plain English. The best dictionary reached
 by the training search was more expensive after setup, and validation rejected

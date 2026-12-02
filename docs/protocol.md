@@ -5,8 +5,6 @@ coding-agent handoff as typed meaning, keeps effective authority outside the
 message, and lets a coordinator maintain common ground without treating shared
 claims as true.
 
-Author: Luke Steuber.
-
 Status: experimental implementation. The schemas and executable tests in this
 repository define the implemented 0.1 subset. The larger exploratory
 Systemic-Functional-Linguistics design remains research input, not a conformance

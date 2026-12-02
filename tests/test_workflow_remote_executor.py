@@ -115,7 +115,8 @@ def test_transport_failure_retained_and_no_fallback(tmp_path, monkeypatch):
     assert json.loads(readiness.transport_json)["status"] == "wall_limit"
 
 
-def test_ssh_uses_pinned_host_without_environment_or_agent_forwarding(monkeypatch):
+def test_ssh_uses_configured_host_without_environment_or_agent_forwarding(monkeypatch):
+    monkeypatch.setattr(remote, "HOST", "worker@192.0.2.10")
     monkeypatch.setenv("SECRET_TEST_CANARY", "do not forward")
     monkeypatch.setenv("SSH_AUTH_SOCK", "/test/local-auth-socket")
     calls = []
@@ -128,6 +129,15 @@ def test_ssh_uses_pinned_host_without_environment_or_agent_forwarding(monkeypatc
     assert set(env) == {"LC_ALL", "PATH", "SSH_AUTH_SOCK"}
     assert "/test/local-auth-socket" not in args[-1]
     assert raw == b"{}" and cap <= 528384 and timeout == 10
+
+
+@pytest.mark.parametrize("host", [None, "", "-oProxyCommand=bad", "user@host;bad",
+                                 "user@host bad", "user@host\n"])
+def test_missing_or_invalid_host_never_launches_ssh(monkeypatch, host):
+    monkeypatch.setattr(remote, "HOST", host)
+    monkeypatch.setattr(worker, "run_bounded", lambda *args: pytest.fail("must not launch SSH"))
+    with pytest.raises(ValueError, match="DRUMMER_WORKFLOW_SSH_HOST"):
+        remote._transport("trusted worker", b"{}", 10)
 
 
 def test_worker_change_stops_before_ssh(tmp_path, monkeypatch):

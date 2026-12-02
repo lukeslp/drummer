@@ -1,6 +1,6 @@
 # Paired coding-client codec study
 
-Author: Luke Steuber. Status: prospective exploratory implementation, not a
+Status: prospective exploratory implementation, not a
 measured result or a Drummer Protocol 0.1 capability.
 
 This small study asks whether an exact text codec can carry an actual coding

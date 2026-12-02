@@ -1,6 +1,6 @@
 # Local joint-optimization study 1
 
-Luke Steuber · Prospective exploratory design · 2026-09-04
+Prospective exploratory design · 2026-09-04
 
 This design is frozen before its research-architecture measurements. It does not
 revise the failed pilot, its original gates, or the sealed test. The practical
@@ -84,8 +84,8 @@ five-seed robustness, cross-play, SFL validity, or coding-agent token savings.
 ```sh
 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 uv run --frozen python -m drummer.joint_study \
   --config configs/joint-study-v1.json \
-  --corpus /Volumes/Galactus/drummer/data/pilot-v3 \
-  --output /Volumes/Galactus/drummer/runs/joint-study-v1
+  --corpus /path/to/drummer-artifacts/data/pilot-v3 \
+  --output /path/to/drummer-artifacts/runs/joint-study-v1
 ```
 
 The CLI requires a clean committed source and a new output directory. Reports

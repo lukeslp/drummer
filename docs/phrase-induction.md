@@ -1,6 +1,6 @@
 # Learning an exact phrase inventory
 
-Luke Steuber · `drummer-phrase-induction/1` · Original documentation CC BY 4.0
+`drummer-phrase-induction/1` · Original documentation CC BY 4.0
 
 Status: bounded offline implementation and unit fixtures. A full study must be
 run from a clean, committed source revision before any result is reported.
@@ -176,7 +176,7 @@ the checkout:
 
 ```sh
 uv run --frozen python -m drummer.phrase_induction \
-  --output /Volumes/Galactus/drummer/runs/phrase-induction-v1 \
+  --output /path/to/drummer-artifacts/runs/phrase-induction-v1 \
   --max-seconds 1200
 ```
 

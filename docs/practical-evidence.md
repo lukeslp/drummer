@@ -1,6 +1,6 @@
 # Practical compression evidence
 
-Luke Steuber · 2026-09-04 · Measured exploratory results
+2026-09-04 · Measured exploratory results
 
 Language, jargon, notation, and shared references are the central practical
 track. This report distinguishes complete representation size, native model

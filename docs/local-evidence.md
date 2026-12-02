@@ -1,6 +1,6 @@
-# Pilot outcome and local follow-up — 2026-09-04
+# Pilot outcome and local follow-up: 2026-09-04
 
-Author: Luke Steuber. Status: exploratory validation evidence, no promotion.
+Status: exploratory validation evidence, no promotion.
 
 The local autopsy, interventions, controls, and compression measurements used
 implementation `487b58c60e97d2f3f0bb81363b42d9ab9cc31c7c`. Later documentation

@@ -1,6 +1,6 @@
 # Frozen sender partitions and the next exploration control
 
-Luke Steuber · 2026-09-05 UTC · Diagnostic method, frozen plan, and measured result
+2026-09-05 UTC · Diagnostic method, frozen plan, and measured result
 
 This diagnostic asks whether a failed referential choice comes from a coarse
 sender code or from receiver mistakes when the signal distinguishes the target.

@@ -1,6 +1,6 @@
 # Rewrite-0 controlled-English bootstrap
 
-Luke Steuber · 2026-09-05 UTC · Offline implementation, no trained result
+2026-09-05 UTC · Offline implementation, no trained result
 
 This manual specifies the first practical rewriting instrument. It complements
 the [model and exact-copy contract](rewrite.md), not Protocol 0.1's broader

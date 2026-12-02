@@ -129,7 +129,7 @@ def workflow_fixtures() -> tuple[WorkflowFixture, ...]:
     )
     result = []
     for identifier, title, requirements, examples, path, source in descriptions:
-        readme = (f"# {title}\n\nSynthetic coding task by Luke Steuber.\n\n"
+        readme = (f"# {title}\n\nSynthetic coding task.\n\n"
                   + "\n".join(f"- {requirement}" for requirement in requirements)
                   + "\n\nVisible examples:\n" + "\n".join(f"- {example}" for example in examples) + "\n")
         result.append(WorkflowFixture(identifier, title, requirements, examples,

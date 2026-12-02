@@ -272,7 +272,7 @@ def test_local_openai_checks_health_uses_timeouts_and_reports_native_usage() -> 
     (
         "https://api.openai.com/v1",
         "http://example.com/v1",
-        "http://192.168.1.20:1234/v1",
+        "http://192.0.2.20:1234/v1",
     ),
 )
 def test_local_openai_rejects_non_loopback_endpoints(url: str) -> None:
@@ -282,12 +282,12 @@ def test_local_openai_rejects_non_loopback_endpoints(url: str) -> None:
 
 def test_local_openai_accepts_only_an_explicitly_allowlisted_pi() -> None:
     adapter = LocalOpenAIAdapter(
-        base_url="http://192.168.0.100:8080/v1",
+        base_url="http://192.0.2.10:8080/v1",
         model="qwen2.5-1.5b",
-        trusted_hosts=("192.168.0.100",),
+        trusted_hosts=("192.0.2.10",),
     )
 
-    assert adapter.endpoint_scope == "explicit-host:192.168.0.100"
+    assert adapter.endpoint_scope == "explicit-host:192.0.2.10"
 
 
 def test_local_schema_is_optional_copied_and_recorded():

@@ -59,7 +59,7 @@ def build_reference(root: str | Path, destination: str | Path) -> list[str]:
         title = markdown.splitlines()[0].lstrip("# ")
         document = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>""" + html.escape(title) + """ — Drummer</title>
+<title>""" + html.escape(title) + """ | Drummer</title>
 <style>
 :root{color-scheme:light dark;font-family:system-ui,sans-serif;line-height:1.65}
 body{max-width:76ch;margin:auto;padding:1rem 1.5rem 4rem;background:#fafafa;color:#18181b}
@@ -72,7 +72,7 @@ table{display:block;overflow:auto;border-collapse:collapse}th,td{text-align:left
 </style></head><body><a class="skip" href="#content">Skip to content</a>
 <nav aria-label="Documentation"><a href="index.html">Drummer reference</a> · <a href="plan.html">Plan</a> ·
 <a href="protocol.html">Protocol</a> · <a href="atlas.html">Language atlas</a></nav>
-<main id="content">""" + body + """</main><footer>Luke Steuber · Documentation CC BY 4.0</footer></body></html>
+<main id="content">""" + body + """</main><footer>Documentation CC BY 4.0</footer></body></html>
 """
         target = destination / (source.stem + ".html")
         target.write_text(document)

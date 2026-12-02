@@ -54,7 +54,8 @@ FIXED_REFRESH = '''def refresh(entries, key, loader, clock, ttl, allow_stale=Fal
 '''
 
 
-NATIVE_AVAILABLE = (platform.system() == "Darwin" and executor.PYTHON_RUNTIME.is_file()
+NATIVE_AVAILABLE = (platform.system() == "Darwin" and executor.PYTHON_RUNTIME is not None
+                    and executor.PYTHON_RUNTIME.is_file()
                     and executor.SANDBOX_EXEC.is_file())
 native = pytest.mark.skipif(not NATIVE_AVAILABLE, reason="requires the pinned native macOS runtime")
 
@@ -86,6 +87,16 @@ def native_readiness():
 def test_resource_bounds_reject_invalid_configuration(kwargs):
     with pytest.raises(ValueError):
         executor.ExecutionLimits(**kwargs)
+
+
+@pytest.mark.parametrize("runtime", [None, executor.Path("relative/python3.12")])
+def test_missing_or_relative_runtime_fails_before_execution(monkeypatch, runtime):
+    monkeypatch.setattr(executor, "PYTHON_RUNTIME", runtime)
+    monkeypatch.setattr(executor.subprocess, "Popen", lambda *args, **kwargs:
+                        pytest.fail("unconfigured runtime must not launch"))
+    readiness = executor.WorkflowExecutor().preflight()
+    assert readiness.ready is False and readiness.runtime_sha256 is None
+    assert not next(check for check in readiness.checks if check.name == "runtime_available").passed
 
 
 def test_limits_are_frozen_and_public_verify_has_no_override():

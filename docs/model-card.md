@@ -1,6 +1,6 @@
 # Drummer-0 model card
 
-Author: Luke Steuber. License for original weights: Apache-2.0.
+License for original weights: Apache-2.0.
 
 ## Intended use
 

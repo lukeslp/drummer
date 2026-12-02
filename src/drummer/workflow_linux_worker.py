@@ -443,7 +443,7 @@ denied("fork", fork, (errno.EPERM, errno.EACCES, errno.EAGAIN))
 def network():
     with socket.socket() as connection:
         connection.settimeout(0.2)
-        connection.connect(("192.168.0.100", 9))
+        connection.connect(("192.0.2.1", 9))
 denied("host_network_unreachable", network, (errno.ENETUNREACH, errno.EHOSTUNREACH))
 libc = ctypes.CDLL(None, use_errno=True)
 userns_result = libc.unshare(0x10000000)

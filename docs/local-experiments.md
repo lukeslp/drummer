@@ -1,6 +1,6 @@
 # Local diagnostics and experimental compression
 
-Author: Luke Steuber. These tools are additive exploratory instruments. They do
+These tools are additive exploratory instruments. They do
 not change the frozen pilot gates, unseal test labels, or submit cloud jobs.
 
 ## Artifact-only autopsy

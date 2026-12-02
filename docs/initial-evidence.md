@@ -1,6 +1,6 @@
-# Initial evidence — 2026-09-04
+# Initial evidence: 2026-09-04
 
-Author: Luke Steuber. Status: implementation validation and exploratory results,
+Status: implementation validation and exploratory results,
 not a promoted learned language or a deployment recommendation.
 
 All runs below used source revision

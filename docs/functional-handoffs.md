@@ -1,6 +1,6 @@
 # Functional handoffs: a controlled decoding experiment
 
-Luke Steuber · `functional-handoffs-v1` · Original documentation CC BY 4.0
+`functional-handoffs-v1` · Original documentation CC BY 4.0
 
 Status: implemented synthetic fixtures and deterministic conformance tests.
 Model observations belong in separately versioned run reports. This suite does

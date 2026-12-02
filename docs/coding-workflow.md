@@ -1,6 +1,6 @@
 # Drummer coding workflow: tasks, coordinator, and execution gate
 
-Luke Steuber · 2026-09-04 · Original documentation: CC BY 4.0
+2026-09-04 · Original documentation: CC BY 4.0
 
 This implementation supplies two deterministic defective Python tasks,
 independent behavioral expectations, legitimate-observation interfaces, a bounded
@@ -348,7 +348,13 @@ preflight. Private conformance execution is reserved for bounded, authored trust
 programs and is explicitly marked in every process record; it is not a route for
 executing model-produced candidates.
 
-Beast's native executor remains **not ready for generated-code execution**.
+Set `DRUMMER_WORKFLOW_PYTHON` to an absolute Python runtime path before starting
+the coordinator, for example `/path/to/python-runtime/bin/python3.12`. Keep this
+value in the local shell environment or an untracked environment file. An unset
+or relative path leaves the native executor unavailable. Runtime hashes and all
+conformance checks remain required; configuring a path does not establish readiness.
+
+The measured native executor remains **not ready for generated-code execution**.
 Trusted probes passed filesystem isolation, including the Data-volume alias,
 network/process denial, environment stripping, CPU, wall-time, output limits,
 and process cleanup. However, macOS rejected the requested 128 MiB address-space
@@ -369,8 +375,8 @@ Candidate code can inspect its test inputs and the same-interpreter driver.
 Stdout remains untrusted; the runner is not an adversarial-correctness guarantee
 against malicious introspection. Python isolation flags are not an OS sandbox.
 
-An initial trusted probe on the existing Pi found bubblewrap 0.11.0 and Python
-3.13.5 already available. An isolated namespace rejected oversized heap and mmap
+An initial trusted probe on the configured Linux worker found bubblewrap 0.11.0
+and Python 3.13.5 already available. An isolated namespace rejected oversized heap and mmap
 allocations under a 64 MiB address-space cap, denied fork and host-network access,
 and exposed neither the home directory nor host temporary files. Its root was
 read-only. No software installation, service change, or candidate execution was
@@ -379,13 +385,19 @@ the child runtime is separately recorded and held constant across comparison arm
 
 ## Explicit Pi executor and whole-study bounds
 
-`workflow_remote_executor.RemoteLinuxExecutor` keeps grading on Beast and sends
-only synthetic source plus operation inputs to the existing Pi. The ephemeral
-standard-library worker is supplied over authenticated SSH, not installed as a
-service. It binds sealed memory-backed source/driver files read-only inside
+`workflow_remote_executor.RemoteLinuxExecutor` keeps grading on the coordinator
+and sends only synthetic source plus operation inputs to the configured Linux
+worker. The ephemeral standard-library worker is supplied over authenticated SSH,
+not installed as a service. It binds sealed memory-backed source/driver files read-only inside
 bubblewrap. No persistent remote source, model prompt, expected answer, home
 directory, host temporary directory, credential, or agent socket enters the child.
-There is no general-purpose remote host or arbitrary preflight-program option.
+Set `DRUMMER_WORKFLOW_SSH_HOST` to an explicit `user@worker.example` in the local
+shell environment or an untracked environment file before starting the coordinator.
+There is no default SSH destination. The worker still requires the audited Linux
+aarch64 runtime, binary hashes, and fixed filesystem policy recorded in
+`workflow_linux_worker.py`; a different runtime requires a separate audit before
+changing those pins. Host-key verification and every preflight check remain
+mandatory. There is no arbitrary preflight-program option.
 
 The fixed Linux limits are 128 MiB address space, two CPU seconds, four wall
 seconds, 65,536 combined output bytes, no fork, no regular-file writes, no core

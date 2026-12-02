@@ -30,7 +30,7 @@ class FixtureAdapter:
 
 
 def config(**overrides):
-    values = dict(model="qwen2.5:1.5b", endpoint="http://192.168.0.100:11434/v1",
+    values = dict(model="qwen2.5:1.5b", endpoint="http://127.0.0.1:11434/v1",
                   representations=("full-english",), conditions=("packet-context",), case_limit=1)
     return DecoderStudyConfig(**(values | overrides))
 
@@ -81,6 +81,15 @@ def test_call_budget_counts_repair(tmp_path):
 def test_unknown_usage_is_not_free():
     assert sum_usage([{"usage": asdict(TokenUsage(2, 1, 3))},
                       {"usage": asdict(TokenUsage())}])["total_tokens"] is None
+
+
+def test_nonloopback_endpoint_requires_explicit_trust():
+    endpoint = "http://192.0.2.10:11434/v1"
+    with pytest.raises(ValueError, match="explicitly trusted"):
+        config(endpoint=endpoint)
+    assert config(endpoint=endpoint, trusted_hosts=("192.0.2.10",)).endpoint == endpoint
+    with pytest.raises(ValueError, match="private or link-local"):
+        config(endpoint="http://8.8.8.8/v1", trusted_hosts=("8.8.8.8",))
 
 
 @pytest.mark.parametrize("kwargs", [dict(max_calls=0), dict(timeout_seconds=121),

@@ -47,4 +47,4 @@ practical compression tests, and the partially implemented, untrained bridge.
 27. [Rewrite-0](rewrite.md): tested original model components, exact-copy limits, and unfinished training work.
 28. [Rewrite bootstrap](rewrite-bootstrap.md): complete controlled grammar, independent semantic scoring, corpus splits, actual-output state and cost accounting.
 
-Author: Luke Steuber. Original documentation: CC BY 4.0.
+Original documentation: CC BY 4.0.

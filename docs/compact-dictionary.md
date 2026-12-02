@@ -1,6 +1,6 @@
 # Compact dictionary experiment
 
-Author: Luke Steuber. Status: experimental text codec, not a Protocol 0.1 profile
+Status: experimental text codec, not a Protocol 0.1 profile
 or a learned Drummer-0 convention. Its purpose is to test lower framing overhead
 without weakening exact reconstruction. No model-comprehension or savings claim
 follows from the codec alone.

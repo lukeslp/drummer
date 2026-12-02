@@ -1,6 +1,6 @@
 # Joint-learning results
 
-Luke Steuber · 2026-09-04 · Measured exploratory validation evidence
+2026-09-04 · Measured exploratory validation evidence
 
 All three runs completed 3,000 updates. Annealed policy entropy improved this
 seed's final success from 73.99% to 85.27%, but no arm reached the 95% quality

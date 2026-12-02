@@ -19,8 +19,6 @@ models test practical conventions; they do not replace that research. Start with
 the [goal and current roadmap](docs/roadmap.md) to distinguish the two tracks and
 the partially implemented, still-untrained bridge between them.
 
-Author: Luke Steuber.
-
 The implementation includes a deterministic simulator, a 3.43-million-parameter
 transformer, exact expected-loss training over 64 symbols plus omission, sealed
 evaluation, five-seed and cross-play reports, an exact protocol validator, and

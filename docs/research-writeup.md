@@ -1,6 +1,6 @@
 # Drummer: learning what conversations can leave unsaid
 
-Luke Steuber · Working research draft · 2026-09-04
+Working research draft · 2026-09-04
 
 Status: early results and a prospective research agenda, not a completed study
 of learned omission or a claim of general agent interoperability. This draft

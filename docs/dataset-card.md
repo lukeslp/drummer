@@ -1,6 +1,6 @@
 # Drummer contextual-omission dataset
 
-Author: Luke Steuber. Original synthetic data: CC BY 4.0.
+Original synthetic data: CC BY 4.0.
 
 ## Generation and purpose
 

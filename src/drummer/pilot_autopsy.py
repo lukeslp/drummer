@@ -540,5 +540,5 @@ def render_autopsy_markdown(report: Mapping[str, Any]) -> str:
         lines.append("| " + " | ".join(_cell(artifact[key])
                                        for key in ("path", "sha256", "size_bytes")) + " |")
     lines.extend(["", *[f"- {_cell(limit)}" for limit in report["limits"]], "",
-                  "Luke Steuber · Documentation CC BY 4.0", ""])
+                  "Documentation CC BY 4.0", ""])
     return "\n".join(lines)

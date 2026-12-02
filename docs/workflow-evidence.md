@@ -1,6 +1,6 @@
 # Actual coding-workflow results
 
-Luke Steuber · 2026-09-05 UTC · Measured, incomplete exploratory study
+2026-09-05 UTC · Measured, incomplete exploratory study
 
 Two real coding workflows passed their tasks without clarification or repair.
 The third stopped on a provider safeguard refusal, leaving five unstarted.
@@ -92,7 +92,7 @@ Training, dictionary induction, prior failed collection, and their amortization
 remain separate. No new provider deposit or cloud training job was launched for
 this collection.
 
-## What this establishes—and what it does not
+## What this establishes and what remains unproven
 
 **Established:** the production coordinator can receive actual client-authored
 patches, enforce file scope, execute them under the measured Pi restrictions,

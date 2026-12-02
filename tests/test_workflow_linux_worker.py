@@ -1,4 +1,4 @@
-"""Offline validation plus explicitly opt-in, hardcoded trusted Pi preflight.
+"""Offline validation plus explicitly opt-in, configured Linux preflight.
 
 No candidate requests run remotely in this suite. The local guardian tests use
 tiny authored standard-library controls, never model-produced source.
@@ -8,7 +8,6 @@ import copy
 import json
 import os
 from pathlib import Path
-import shlex
 import subprocess
 import sys
 
@@ -290,21 +289,15 @@ def test_guardian_strips_env_and_never_blocks_on_unread_input(monkeypatch):
 
 
 @pytest.mark.skipif(os.environ.get("DRUMMER_LINUX_TRUSTED_PROBES") != "1",
-                    reason="explicit opt-in required for hardcoded trusted Pi preflight")
+                    reason="explicit opt-in required for configured trusted Linux preflight")
 def test_pinned_remote_preflight_only():
     # Existing SSH trust, no installs, forwarding, configuration, candidate calls,
     # service mutations or persisted remote source. Remote stdout remains data.
+    from drummer.workflow_remote_executor import _transport
+
     source = Path(worker.__file__).read_text(encoding="utf-8")
-    command = "/usr/bin/python3.13 -I -S -B -c " + shlex.quote(source)
-    args = ["/usr/bin/ssh", "-F", "/dev/null", "-o", "BatchMode=yes", "-o",
-            "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=5", "-o", "ConnectionAttempts=1",
-            "-o", "ForwardAgent=no", "-o", "ClearAllForwardings=yes", "-o", "RequestTTY=no",
-            "coolhand@192.168.0.100", command]
     raw = canonical_json({"version": worker.VERSION, "mode": "preflight"}).encode()
-    environment = {"PATH": "/usr/bin:/bin"}
-    if os.environ.get("SSH_AUTH_SOCK"):
-        environment["SSH_AUTH_SOCK"] = os.environ["SSH_AUTH_SOCK"]
-    transport = worker.run_bounded(args, raw, 35, worker.MAX_RESPONSE_BYTES, environment)
+    transport = _transport(source, raw, 35)
     assert transport["status"] == "complete", transport
     result = worker.strict_json(transport["stdout"])
     assert result["request_sha256"] == worker.digest(raw)

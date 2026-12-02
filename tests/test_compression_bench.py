@@ -410,8 +410,8 @@ def test_live_requires_explicit_opt_in_loopback_and_zero_retries() -> None:
         model="test",
         allow_live=True,
         urlopen=no_call,
-        base_url="http://192.168.1.5:1234/v1",
-        trusted_hosts=("192.168.1.5",),
+        base_url="http://192.0.2.5:1234/v1",
+        trusted_hosts=("192.0.2.5",),
     )
     with pytest.raises(ValueError, match="loopback-only"):
         run_compression_bench(adapter=lan, allow_live=True, case_limit=1)

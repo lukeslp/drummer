@@ -1,6 +1,6 @@
 # Bounded local decoder study
 
-Luke Steuber · Prospective procedure · 2026-09-04
+Prospective procedure · 2026-09-04
 
 The [functional handoff corpus](functional-handoffs.md) tests preserved meaning
 through four representations and four packet/context conditions. This runner
@@ -12,7 +12,12 @@ the sealed learned-channel evaluation.
 ## First measurement
 
 Freeze a clean source revision before running `configs/functional-local-smoke-v1.json`.
-The first smoke uses the already installed Qwen2.5 1.5B on the Pi: one fixture,
+The example uses Qwen2.5 1.5B at a loopback endpoint; install the model separately
+before collecting results. For another private endpoint, copy the config to
+`configs/functional.local.json`, set `endpoint`, and add its literal address to
+`trusted_hosts`. Local config files are ignored by Git; keep operational addresses
+there. Non-loopback endpoints require explicit trust, and public endpoints remain
+rejected. The first smoke covers one fixture,
 four representations, four context conditions, sixteen fresh requests in a
 seeded shuffled order. It is not sixteen distinct semantic cases. No model
 download, household-service restart, or model eviction is authorized by the runner.
@@ -33,8 +38,9 @@ python -m drummer.decoder_study --live \
 After verifying transport and resource behavior, a separately recorded config
 can evaluate the full twelve-fixture matrix on installed 1.5B/8B models.
 Failures remain evidence; do not condition full collection on high semantic
-accuracy. The 0.5B model is a later exploratory floor. If Beast memory pressure
-is elevated, prefer the already resident Pi model rather than loading 8B.
+accuracy. The 0.5B model is a later exploratory floor. If workstation memory
+pressure is elevated, prefer an already resident model on a configured worker
+rather than loading 8B.
 
 ## Schema guidance and repair
 

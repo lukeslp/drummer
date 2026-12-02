@@ -37,9 +37,8 @@ from drummer.workflow_patches import SourceSnapshot, read_snapshot
 
 
 EXECUTOR_VERSION = "workflow-executor-1"
-PYTHON_RUNTIME = Path(
-    "/Users/luke/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/bin/python3.12"
-)
+_runtime_path = os.environ.get("DRUMMER_WORKFLOW_PYTHON")
+PYTHON_RUNTIME = Path(_runtime_path) if _runtime_path else None
 SANDBOX_EXEC = Path("/usr/bin/sandbox-exec")
 MAX_SOURCE_BYTES = 65536
 MAX_INPUT_BYTES = 65536
@@ -301,6 +300,8 @@ def _launch(staging: Path, *, program: str, source: str | None, payload: bytes,
     This writes only into its fresh private staging directory, not the snapshot.
     """
     started = time.monotonic()
+    if PYTHON_RUNTIME is None or not PYTHON_RUNTIME.is_absolute():
+        raise ValueError("set DRUMMER_WORKFLOW_PYTHON to an absolute runtime path")
     if len(payload) > MAX_INPUT_BYTES:
         raise ValueError("input exceeds byte bound")
     if source is not None and (len(source.encode("utf-8")) > MAX_SOURCE_BYTES or "\0" in source):
@@ -453,7 +454,8 @@ class WorkflowExecutor:
         return self._limits
 
     def _identity(self) -> tuple[str | None, str | None]:
-        if platform.system() != "Darwin":
+        if (platform.system() != "Darwin" or PYTHON_RUNTIME is None
+                or not PYTHON_RUNTIME.is_absolute()):
             return None, None
         for path in (PYTHON_RUNTIME, SANDBOX_EXEC):
             if (not path.exists() or path != path.resolve(strict=True)
@@ -579,7 +581,8 @@ print(json.dumps({{"allocation_denied": denied, "attempted_bytes": attempted,
         self._readiness = ExecutorReadiness(
             ready, "ready" if ready else "not_ready", EXECUTOR_VERSION,
             f"{platform.system()}-{platform.release()}-{platform.machine()}",
-            str(PYTHON_RUNTIME), runtime_hash, sandbox_hash, _digest(_DRIVER.encode()),
+            str(PYTHON_RUNTIME) if PYTHON_RUNTIME is not None else "", runtime_hash,
+            sandbox_hash, _digest(_DRIVER.encode()),
             _digest(_BOOTSTRAP.encode()), _digest(_POLICY_TEMPLATE.encode()), self.limits,
             tuple(checks), _LIMITATIONS,
         )
